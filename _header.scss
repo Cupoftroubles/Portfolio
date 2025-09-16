@@ -1,0 +1,6 @@
+@use '../utils/utils';
+
+.header {
+          background-color: utils.$primary-color;
+          @include utils.flex-center;
+}

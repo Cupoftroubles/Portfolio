@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Kadian's Portfolio</title>
+    <link rel="stylesheet" href="scss/dist/main.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+</head>
+<body id="body">
+    <a class="skip-main" href="#main">Skip to main content</a>
+
+    <header>
+        <div class="container">
+            <a href="#" class="header__logo">
+                <img src="https://placehold.co/100x50/bb86fc/e0e0e0?text=My+Logo" alt="My Portfolio Logo" class="header__logo-image">
+            </a>
+            <nav class="header-nav" aria-label="navigation links">
+                <ul class="header-nav__menu-items" role="group">
+                    <li class="header-nav__menu-item"><a class="header-nav__link" href="/">Projects</a></li>
+                    <li class="header-nav__menu-item"><a class="header-nav__link" href="/projects">Resume</a></li>
+                    <li class="header-nav__menu-item is--mobile">
+                        <div class="menu" role="menu">
+                            <input type="checkbox" id="menu-toggle" class="menu__toggle">
+                            <label for="menu-toggle" class="menu__toggle-label" role="button" aria-label="mobile menu button">
+                                <span class="menu__bar"></span>
+                            </label>
+                            <nav class="menu__navigation">
+                                <ul class="menu__menu-item-list" role="group">
+                                    <li class="menu__menu-item" role="menuitem"><a class="menu__menu-link" href="/">Projects</a></li>
+                                    <li class="menu__menu-item" role="menuitem"><a class="menu__menu-link" href="/projects">Resume</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="banner" class="banner">
+        <img src="../src/img/background.jpg" alt="Banner background image" class="banner__image">
+        <div class="banner__star star--one" aria-hidden="true"></div>
+        <div class="banner__star star--two" aria-hidden="true"></div>
+        <div class="banner__star star--three" aria-hidden="true"></div>
+
+        <div class="banner__content">
+            <h1>Web Development Portfolio</h1>
+            <p>My Name is Kadian & I'm a Web Developer.</p>
+        </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+        <section id="bio">
+            <div class="container bio-container"> <div class="bio__image-container">
+                    <img src="/Project_starter/src/img/bio.jpg" class="bio__image" width="650" height="650" alt="Kadian's bio image">
+                </div>
+                <div class="bio__content">
+                    <h2 class="bio__headline">Bio</h2>
+                    <p class="bio__description">My name is Kadian & Web development has always been My dream. As a kid, technology, wether it was a new gadget or games, were always something i loved but the geatest part is Learning something new!</p>
+                    <div class="bio__content__ctas">
+                        <a class="primary-btn" href="/path/to/your/resume.pdf" download>Download Resume</a>
+                        <a class="secondary-btn" href="https://github.com/cupoftroubles" target="_blank" rel="noopener noreferrer">View GitHub Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latest-projects" class="latest-projects">
+            <div class="container">
+                <h2 class="latest-projects__headline">Latest Projects</h2>
+                </div>
+        </section>
+
+        <section id="contact-us" class="contact-us">
+            <div class="container">
+                <h2 class="contact-us__headline">Contact Me</h2>
+                </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <ul class="footer__content">
+            <li class="footer__content-item">&copy; 2025 Kadian's Portfolio</li>
+        </ul>
+    </footer>
+</body>
+</html>

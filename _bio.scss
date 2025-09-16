@@ -1,0 +1,131 @@
+
+.bio-container {
+    @include center-flex(column);
+    padding-top: $spacing-xl;
+    padding-bottom: $spacing-xl;
+
+    @media (min-width: $breakpoint-lg) {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: $spacing-xl * 1.5 $spacing-lg;
+    }
+}
+
+
+.bio__image-container {
+    overflow: hidden;
+    border-radius: 50%;
+    margin-bottom: $spacing-lg;
+    width: 200px;
+    height: 200px;
+    border: 4px solid $primary-color;
+    box-shadow: 0 0 20px rgba($primary-color, 0.3);
+
+    @media (min-width: $breakpoint-md) {
+        width: 300px;
+        height: 300px;
+    }
+
+    @media (min-width: $breakpoint-lg) {
+        width: 40%;
+        max-width: 350px;
+        height: auto;
+        margin-right: 4%;
+        margin-bottom: 0;
+    }
+
+ 
+    @media (min-width: $breakpoint-lg) and (prefers-reduced-motion: no-preference) {
+        transform: translateX(50%);
+        opacity: 0; 
+        animation-name: bio-image;
+        animation-timeline: view();
+        animation-range-start: 200px;
+        animation-range-end: 400px;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+    }
+}
+
+.bio__image {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+.bio__content {
+    text-align: center;
+    width: 100%;
+
+    @media (min-width: $breakpoint-lg) {
+        width: 56%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: left;
+    }
+
+   
+    @media (min-width: $breakpoint-lg) and (prefers-reduced-motion: no-preference) {
+        transform: translateX(-50%);
+        opacity: 0;
+        animation-name: bio-content;
+        animation-timeline: view();
+        animation-range-start: 200px;
+        animation-range-end: 400px;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+    }
+
+    .bio__headline {
+        margin-bottom: $spacing-md;
+    }
+
+    .bio__description {
+        margin-bottom: $spacing-md * 2;
+    }
+
+   
+    .bio__content__ctas {
+        @include center-flex(column);
+        margin-top: $spacing-md;
+
+        .primary-btn, .secondary-btn {
+            width: 100%;
+            margin-bottom: $spacing-md;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (min-width: $breakpoint-md) {
+            flex-direction: row;
+            justify-content: center;
+            .primary-btn {
+                margin-right: $spacing-md;
+                margin-bottom: 0;
+            }
+        }
+
+        @media (min-width: $breakpoint-lg) {
+            justify-content: flex-start;
+        }
+    }
+}
+
+
+@keyframes bio-image {
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+}
+
+@keyframes bio-content {
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+}

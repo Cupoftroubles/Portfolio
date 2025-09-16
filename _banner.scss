@@ -1,0 +1,160 @@
+.banner {
+    position: relative;
+    z-index: 0;
+    @include center-flex(column); 
+    min-height: 65vh;
+    overflow: hidden; 
+    color: $light-text; 
+
+    
+    background-image: url('../src/img/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: $dark-background;
+
+
+    &::before {
+        content: '';
+        @include absolute-fill;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 0;
+    }
+
+    
+    @media (min-width: $breakpoint-md) {
+        min-height: 75vh;
+    }
+
+    
+    .banner__inner {
+        position: absolute;
+        @include absolute-fill;
+        display: grid;
+        grid-template-areas: "stack";
+
+      
+        animation: parallax-banner linear;
+        animation-timeline: scroll();
+        --speed: -5; 
+    }
+
+
+    
+    .banner__content {
+        z-index: 160;
+        grid-area: stack;
+        width: auto;
+        align-self: center;
+        justify-self: center;
+        padding: $spacing-md;
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        margin: 0 $spacing-md;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+        background: rgba(0, 0, 0, 0.5);
+        text-align: center;
+        position: relative;
+        top: 10%;
+
+        h1, p {
+            color: $light-text;
+        }
+
+        @media (min-width: $breakpoint-md) {
+            top: 0;
+            padding: $spacing-lg;
+        }
+    }
+
+    
+    .banner__star {
+        position: absolute;
+        z-index: 150;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: 0 0 15px rgba($primary-color, 0.5);
+        filter: brightness(1.2);
+
+       
+        width: 20px;
+        height: 20px;
+        transform: rotate(45deg);
+
+        &::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            box-shadow: inherit;
+            transform: rotate(90deg);
+            top: 0;
+            left: 0;
+        }
+
+        
+        animation: star-subtle-motion 10s ease-in-out infinite alternate;
+
+        
+        @media (max-width: $breakpoint-md) {
+            width: 15px;
+            height: 15px;
+            box-shadow: 0 0 10px rgba($primary-color, 0.4);
+        }
+    }
+
+   
+    .star--one {
+        top: 10%;
+        left: 15%;
+        width: 25px;
+        height: 25px;
+        animation-duration: 12s;
+    }
+
+    .star--two {
+        bottom: 20%;
+        right: 10%;
+        width: 35px;
+        height: 35px;
+        transform: rotate(25deg);
+        animation-duration: 15s;
+        animation-direction: alternate-reverse;
+    }
+
+    .star--three {
+        top: 40%;
+        left: 30%;
+        width: 18px;
+        height: 18px;
+        transform: rotate(-70deg);
+        animation-duration: 9s;
+        animation-timing-function: linear;
+    }
+}
+
+
+@keyframes star-subtle-motion {
+    0% {
+        transform: rotate(0deg) scale(0.8);
+        opacity: 0.6;
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 0.9;
+    }
+    100% {
+        transform: rotate(360deg) scale(0.8);
+        opacity: 0.6;
+    }
+}
+
+
+@keyframes parallax-banner {
+    to {
+        
+        transform: translateY(calc(var(--speed) * 20rem));
+    }
+}
